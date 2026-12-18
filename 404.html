@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Ника Саблина</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&family=Inter+Tight:wght@400;500&family=Space+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <script src="/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link
+      rel="icon"
+      href="https://framerusercontent.com/images/gPnMZWhTzTEqeQkMscPvflUGpBE.png"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header" id="header">
+        <div class="container container--content header__inner">
+          <a class="logo" href="/portfolio/">NSBUGS</a>
+          <nav class="nav" aria-label="Основная навигация">
+            <a class="nav__link" href="/portfolio/#about">Обо мне</a>
+            <a class="nav__link" href="/portfolio/#contact">Контакты</a>
+          </nav>
+          <button class="theme-switch" id="theme-switch" type="button" aria-label="Переключить светлую и тёмную тему">
+            <span class="theme-switch__half theme-switch__half--light"></span>
+            <span class="theme-switch__half theme-switch__half--dark"></span>
+          </button>
+        </div>
+      </header>
+      <main class="not-found">
+        <h1 class="not-found__title">Упс!</h1>
+        <p class="not-found__text">
+          Временно недоступно, но я скоро вернусь! Следите за обновлениями.
+        </p>
+        <a class="not-found__link" href="/portfolio/">На главную</a>
+      </main>
+    </div>
+    <script type="module">
+      import { initCommon } from "/js/components.js";
+      initCommon();
+    </script>
+  </body>
+</html>
