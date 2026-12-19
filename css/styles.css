@@ -268,3 +268,21 @@ main { flex: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .bureau-site::after { transition: opacity 650ms ease-out; }
 }
+
+.bureau-exit {
+  position: fixed;
+  z-index: 3;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #fff;
+  border-radius: 24px;
+  background: #171717;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.bureau-exit:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
