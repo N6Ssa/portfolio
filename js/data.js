@@ -60,4 +60,13 @@ export const works = [
     url: `${base}bukmi/`,
     sourceUrl: "https://n6ssa.github.io/bukmi-presentation/?v=3c4b95f#development",
   },
+  {
+    slug: "bureau",
+    title: "Бюро решений",
+    category: "Веб-дизайн · Презентация",
+    description: "Дизайн сайта для бухгалтерского бюро — партнёра 1С.",
+    cover: `${base}bureau-slides/1.jpg`,
+    alt: "Обложка презентации проекта «Бюро решений»",
+    url: `${base}bureau/`,
+  },
 ];
