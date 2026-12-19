@@ -94,21 +94,7 @@ function renderHome() {
   initHeroBadges();
   fitHeroTitle();
 
-  const bukmi = works.find(work => work.slug === "bukmi");
-  const link = document.querySelector(`.work-card[href="${bukmi.url}"]`);
-  const cover = link.querySelector(".work-card__media");
 
-  window.addEventListener("pageswap", ({ activation, viewTransition }) => {
-    if (!viewTransition) return;
-    if (activation?.navigationType !== "push" || activation.entry?.url !== link.href) {
-      viewTransition.skipTransition();
-      return;
-    }
-
-    cover.style.viewTransitionName = "bukmi-cover";
-    const resetCover = () => { cover.style.viewTransitionName = ""; };
-    viewTransition.finished.then(resetCover, resetCover);
-  });
 }
 
 /** Масштабирует NIKA SABLINA на всю ширину экрана */
