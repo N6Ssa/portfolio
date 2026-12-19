@@ -143,10 +143,12 @@ main { flex: 1; }
 .project-bar { display: flex; align-items: center; flex-shrink: 0; gap: 24px; padding: 18px var(--page-padding); border-bottom: 1px solid var(--color-border); }
 .project-bar__title { font-size: 1rem; line-height: 1.5; font-weight: 400; color: var(--color-muted); }
 .project-bar__back { margin-left: auto; font-size: .875rem; border-bottom: 1px solid var(--color-muted); }
-.project-viewer { flex: 1; min-height: 0; background: #123d32 var(--project-cover) center / cover no-repeat; }
-.project-viewer__frame { display: block; width: 100%; height: 100%; border: 0; background: #123d32; opacity: 0; visibility: hidden; }
+.project-viewer { position: relative; flex: 1; min-height: 0; background: #123d32; }
+.project-viewer__cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.project-viewer__frame { position: relative; display: block; width: 100%; height: 100%; border: 0; background: #123d32; opacity: 0; visibility: hidden; }
 .project-viewer__frame.is-loaded { opacity: 1; visibility: visible; }
 @media (prefers-reduced-motion: no-preference) {
+  .project-viewer { view-transition-name: bukmi-cover; }
   .project-viewer__frame { transition: opacity 180ms ease-out; }
   ::view-transition-group(root), ::view-transition-group(bukmi-cover) {
     animation-duration: 320ms;
