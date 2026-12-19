@@ -154,3 +154,31 @@ function fitHeroTitle() {
 }
 
 renderHome();
+
+const card = document.querySelector(".work-card");
+let openingCover;
+card?.addEventListener("click", async event => {
+  if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  event.preventDefault();
+  if (openingCover) return;
+
+  const cover = openingCover = new Image();
+  cover.src = card.querySelector("img").src;
+  cover.className = "opening-cover";
+  cover.alt = "";
+  document.body.append(cover);
+  try {
+    await cover.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 480, easing: "ease-in-out", fill: "both"
+    }).finished;
+  } finally {
+    if (cover.isConnected) location.assign(card.href);
+  }
+});
+
+window.addEventListener("pageshow", event => {
+  if (!event.persisted) return;
+  openingCover?.remove();
+  openingCover = null;
+});
