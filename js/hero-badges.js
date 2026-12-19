@@ -57,6 +57,27 @@ export function initHeroBadges() {
     return pose;
   };
 
+  const sway = (chip) => {
+    if (motion.matches || chip.pointer !== null) return;
+    const target = chip.target;
+    const direction = chip.index % 2 ? -1 : 1;
+    const poses = [
+      target,
+      { ...target, y: target.y - 3, angle: target.angle + direction * 0.8 },
+      target,
+      { ...target, y: target.y + 3, angle: target.angle - direction * 0.8 },
+      target,
+    ];
+    chip.animation = chip.el.animate(
+      poses.map((pose, index) => ({
+        transform: transform(pose),
+        offset: index / 4,
+        easing: "ease-in-out",
+      })),
+      { duration: 5200 + chip.index * 370, iterations: Infinity },
+    );
+  };
+
   const animate = (chip, keyframes, options) => {
     const animation = chip.el.animate(keyframes, { ...options, fill: "both" });
     chip.animation = animation;
@@ -65,6 +86,7 @@ export function initHeroBadges() {
       paint(chip, chip.target);
       chip.animation = null;
       animation.cancel();
+      sway(chip);
     };
   };
 
@@ -184,7 +206,15 @@ export function initHeroBadges() {
 
   window.addEventListener("resize", relayout);
   window.addEventListener("hero-title-fit", relayout);
-  motion.addEventListener("change", relayout);
+  motion.addEventListener("change", () => {
+    if (!started) return;
+    for (const chip of chips) {
+      if (chip.pointer !== null) continue;
+      stop(chip);
+      paint(chip, chip.target);
+      if (!motion.matches) sway(chip);
+    }
+  });
   document.fonts.ready.then(() => requestAnimationFrame(() => {
     measureTargets();
     chips.forEach(chip => {
