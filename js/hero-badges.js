@@ -10,7 +10,7 @@ const BADGES = [
 const transform = ({ x, y, angle }) =>
   `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg)`;
 
-/** A finite fall and one soft bounce; no collision impulses or perpetual loop. */
+/** A finite fall and one rebound into a suspended resting position; no collision impulses or perpetual loop. */
 export function initHeroBadges() {
   const stage = document.querySelector(".hero-body");
   const field = document.getElementById("hero-badge-field-front");
@@ -74,16 +74,15 @@ export function initHeroBadges() {
       return;
     }
     const target = chip.target;
-    const height = Math.abs(target.y - from.y);
-    const bounce = stage.clientWidth <= 600 ? 8 : 12;
-    // Keyframe easings describe each segment: accelerate down, slow upward,
-    // then gently land. Rotation changes only a few degrees during the fall.
+    const contact = chip.contact;
+    const height = Math.abs(contact.y - from.y);
+    // Touch the letters, rebound visibly, then suspend above the name.
     animate(chip, [
-      { transform: transform(from), offset: 0, easing: from.y < target.y ? "cubic-bezier(.42,0,.8,.55)" : "cubic-bezier(.2,.6,.35,1)" },
-      { transform: transform(target), offset: 0.68, easing: "cubic-bezier(0,0,.3,1)" },
-      { transform: transform({ ...target, y: target.y - bounce }), offset: 0.84, easing: "cubic-bezier(.4,0,1,1)" },
+      { transform: transform(from), offset: 0, easing: from.y < contact.y ? "cubic-bezier(.42,0,.8,.55)" : "cubic-bezier(.2,.6,.35,1)" },
+      { transform: transform(contact), offset: 0.55, easing: "cubic-bezier(.12,.7,.25,1)" },
+      { transform: transform({ ...target, y: target.y - 5 }), offset: 0.92, easing: "ease-in-out" },
       { transform: transform(target), offset: 1 },
-    ], { duration: Math.min(1250, Math.max(850, 700 + Math.sqrt(height) * 22)), delay });
+    ], { duration: Math.min(1700, Math.max(1400, 1000 + Math.sqrt(height) * 25)), delay });
   };
 
   const measureTargets = () => {
@@ -112,7 +111,7 @@ export function initHeroBadges() {
       row.height = Math.max(row.height, chip.visualH);
     }
 
-    let bottom = landing;
+    let bottom = landing - titleRect.height * 0.32 - 28;
     for (const row of rows) {
       let left = Math.max(0, (stageRect.width - row.width) / 2);
       for (const chip of row.chips) {
@@ -120,6 +119,10 @@ export function initHeroBadges() {
           x: left + (chip.visualW - chip.w) / 2,
           y: bottom - (chip.visualH + chip.h) / 2,
           angle: chip.angle,
+        };
+        chip.contact = {
+          ...chip.target,
+          y: landing - (chip.visualH + chip.h) / 2,
         };
         left += chip.visualW + gap;
       }
