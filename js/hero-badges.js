@@ -60,22 +60,27 @@ export function initHeroBadges() {
   const sway = (chip) => {
     if (motion.matches || chip.pointer !== null) return;
     const target = chip.target;
-    const direction = chip.index % 2 ? -1 : 1;
-    const poses = [
-      target,
-      { ...target, y: target.y - 3, angle: target.angle + direction * 0.8 },
-      target,
-      { ...target, y: target.y + 3, angle: target.angle - direction * 0.8 },
-      target,
-    ];
-    chip.animation = chip.el.animate(
-      poses.map((pose, index) => ({
-        transform: transform(pose),
-        offset: index / 4,
-        easing: "ease-in-out",
-      })),
-      { duration: 5200 + chip.index * 370, iterations: Infinity },
-    );
+    const mobile = stage.clientWidth <= 600;
+    const rise = mobile ? 8 : 12;
+    const drift = mobile ? 4 : 7;
+    // Sample a smooth elliptical wave: rise, drift sideways and gently roll.
+    // The closed path starts at the resting pose, so there is no entry snap.
+    const frames = Array.from({ length: 65 }, (_, index) => {
+      const phase = index / 64 * Math.PI * 2;
+      return {
+        transform: transform({
+          x: target.x + drift * Math.sin(phase),
+          y: target.y + rise * (Math.cos(phase) - 1),
+          angle: target.angle + 2.2 * Math.sin(phase),
+        }),
+        offset: index / 64,
+      };
+    });
+    chip.animation = chip.el.animate(frames, {
+      duration: 6200 + chip.index * 170,
+      iterations: Infinity,
+      easing: "linear",
+    });
   };
 
   const animate = (chip, keyframes, options) => {
