@@ -10,7 +10,6 @@ export const site = {
 /** Тексты интерфейса */
 export const ui = {
   nav: {
-    about: "Обо мне",
     contact: "Контакты",
   },
   hero: {
@@ -43,7 +42,6 @@ const base = import.meta.env?.BASE_URL ?? new URL("../", import.meta.url).pathna
 /** Внутренние пути сайта (GitHub Pages: /portfolio/) */
 export const paths = {
   home: base,
-  about: `${base}#about`,
   contact: `${base}#contact`,
   notFound: `${base}404.html`,
 };

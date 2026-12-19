@@ -1,7 +1,6 @@
 import { site, paths, ui } from "./data.js";
 
 const navItems = [
-  { label: ui.nav.about, href: paths.about, id: "about" },
   { label: ui.nav.contact, href: paths.contact, id: "contact" },
 ];
 
