@@ -456,11 +456,19 @@ export function initHeroBadges() {
     chip.el.addEventListener("pointercancel", (e) => onPointerUp(e, chip));
   });
 
+  const protectText = (bounds) => {
+    const bottom = Math.max(0, bounds.height - bounds.titleSafeBottom);
+    for (const field of [fieldBack, fieldFront]) {
+      field.style.clipPath = `inset(0 0 ${bottom}px 0)`;
+    }
+  };
+
   const dropIn = () => {
     layoutSizes();
     scatterAbove();
     settleFrames = 0;
     const bounds = getBounds();
+    protectText(bounds);
     state.forEach((chip) => {
       updateChipLayer(chip, bounds);
       applyTransform(chip);
@@ -480,6 +488,7 @@ export function initHeroBadges() {
   const relayout = () => {
     layoutSizes();
     const bounds = getBounds();
+    protectText(bounds);
     state.forEach((chip) => {
       clampChipAboveTitle(chip, bounds);
       updateChipLayer(chip, bounds);
