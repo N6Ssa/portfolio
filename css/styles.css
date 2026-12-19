@@ -210,3 +210,10 @@ main { flex: 1; }
   html { scroll-behavior: auto; }
   .fade-in { opacity: 1; transform: none; transition: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: page-fade-out 240ms ease-in both; }
+  ::view-transition-new(root) { animation: page-fade-in 320ms ease-out both; }
+}
+@keyframes page-fade-out { to { opacity: 0; } }
+@keyframes page-fade-in { from { opacity: 0; } to { opacity: 1; } }
