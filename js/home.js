@@ -1,4 +1,4 @@
-import { ui, site } from "./data.js";
+import { ui, site, works } from "./data.js";
 import {
   renderHeroNav,
   renderFooter,
@@ -34,6 +34,29 @@ function renderHome() {
               </div>
             </div>
             <div class="hero-badge-field hero-badge-field--front" id="hero-badge-field-front" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="works" id="works" aria-labelledby="works-title">
+          <h2 class="works__title fade-in" id="works-title">Проекты</h2>
+          <div class="works__grid">
+            ${works.map(work => `
+              <article class="work fade-in">
+                <a class="work-card" href="${work.url}" aria-label="${work.title} — смотреть проект">
+                  <div class="work-card__media">
+                    <img class="work-card__image" src="${work.cover}" alt="${work.alt}" width="1600" height="1000" loading="lazy" />
+                  </div>
+                  <div class="work-card__details">
+                    <div class="work-card__copy">
+                      <h3 class="work-card__title">${work.title}</h3>
+                      <p class="work-card__category">${work.category}</p>
+                      <p class="work-card__description">${work.description}</p>
+                    </div>
+                    <span class="work-card__action">Смотреть проект</span>
+                  </div>
+                </a>
+              </article>
+            `).join("")}
           </div>
         </section>
 
