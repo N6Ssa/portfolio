@@ -42,28 +42,19 @@ function renderHome() {
           <div class="works__grid">
             ${works.map(work => `
               <article class="work fade-in">
-                <div class="work-card">
+                <a class="work-card" href="${work.url}" aria-label="${work.title} — смотреть проект">
+                  <div class="work-card__media">
+                    <img class="work-card__image" src="${work.cover}" alt="${work.alt}" width="1600" height="1000" loading="lazy" />
+                  </div>
                   <div class="work-card__details">
                     <div class="work-card__copy">
                       <h3 class="work-card__title">${work.title}</h3>
                       <p class="work-card__category">${work.category}</p>
                       <p class="work-card__description">${work.description}</p>
                     </div>
+                    <span class="work-card__action">Смотреть проект</span>
                   </div>
-                  <div class="work-embed">
-                    <div class="work-embed__bar">
-                      <span>${work.title} · Интерактивная презентация</span>
-                      <span class="work-embed__hint">Листай внутри проекта</span>
-                    </div>
-                    <iframe
-                      class="work-embed__frame"
-                      src="${work.url.split("#")[0]}"
-                      title="${work.title} — интерактивная презентация"
-                      loading="lazy"
-                      referrerpolicy="strict-origin-when-cross-origin"
-                    ></iframe>
-                  </div>
-                </div>
+                </a>
               </article>
             `).join("")}
           </div>

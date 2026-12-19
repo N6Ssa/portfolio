@@ -51,11 +51,13 @@ export const paths = {
 /** Только проекты, выбранные для текущего портфолио. */
 export const works = [
   {
+    slug: "bukmi",
     title: "Букми",
     category: "Шрифтовой дизайн · Интерактивная презентация",
     description: "Авторский акцентный шрифт: от первых эскизов и построения букв до плакатов и интерактивного тестера.",
     cover: `${base}images/bukmi-cover.jpg`,
     alt: "Крупная надпись «Букми» на фоне цветочного луга",
-    url: "https://n6ssa.github.io/bukmi-presentation/?v=3c4b95f#development",
+    url: `${base}bukmi/`,
+    sourceUrl: "https://n6ssa.github.io/bukmi-presentation/?v=3c4b95f#development",
   },
 ];
