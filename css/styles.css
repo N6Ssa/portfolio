@@ -286,3 +286,11 @@ main { flex: 1; }
   font-weight: 600;
 }
 .bureau-exit:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.cinema-gallery {
+  width: min(100% - 2 * var(--page-padding), 1440px);
+  margin: 32px auto 64px;
+  display: grid;
+  gap: 20px;
+}
+.cinema-gallery img { display: block; width: 100%; height: auto; }

@@ -69,4 +69,13 @@ export const works = [
     alt: "Обложка презентации проекта «Бюро решений»",
     url: `${base}bureau/`,
   },
+  {
+    slug: "cinema-4d",
+    title: "Робот и башня",
+    category: "3D · Cinema 4D",
+    description: "Рабочие кадры 3D-сцены с роботом, панорамным лифтом и выставочной галереей.",
+    cover: `${base}cinema-4d/download-2.jpg`,
+    alt: "Общий план башни и городского окружения в Cinema 4D",
+    url: `${base}cinema-4d/`,
+  },
 ];
