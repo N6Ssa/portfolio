@@ -1,25 +1,39 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="bureau-scroll">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Бюро решений — Ника Саблина</title>
     <script type="module" src="/js/theme-init.js"></script>
     <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/bureau.js"></script>
   </head>
   <body>
-    <header class="project-bar">
-      <a class="logo" href="../">NSBUGS</a>
-      <a class="project-bar__back" href="../#works">Все проекты</a>
-    </header>
-    <main class="presentation">
-      <h1>Бюро решений</h1>
-      <a href="../bureau-slides/presentation.pdf" download>Скачать презентацию (PDF)</a>
-      <img src="/bureau-slides/1.jpg" alt="Титульный слайд" loading="lazy" />
-      <img src="/bureau-slides/2.jpg" alt="Задача проекта" loading="lazy" />
-      <img src="/bureau-slides/3.jpg" alt="Сайты конкурентов" loading="lazy" />
-      <img src="/bureau-slides/4.jpg" alt="В чём проблема" loading="lazy" />
-      <img src="/bureau-slides/5.jpg" alt="Как я это решила" loading="lazy" />
+    <nav class="bureau-controls" aria-label="Проект">
+      <a href="../#works">Все проекты</a>
+      <a href="#slides">К слайдам</a>
+      <a href="../bureau-slides/presentation.pdf" download>PDF</a>
+    </nav>
+    <main id="slides" aria-label="Бюро решений">
+      <section class="bureau-slide" aria-label="Слайд 1">
+        <img src="/bureau-slides/1.jpg" alt="Титульный слайд" fetchpriority="high" />
+      </section>
+      <section class="bureau-slide" aria-label="Слайд 2">
+        <img src="/bureau-slides/2.jpg" alt="Задача проекта" loading="lazy" />
+      </section>
+      <section class="bureau-slide" aria-label="Слайд 3">
+        <img src="/bureau-slides/3.jpg" alt="Сайты конкурентов" loading="lazy" />
+      </section>
+      <section class="bureau-slide" aria-label="Слайд 4">
+        <img src="/bureau-slides/4.jpg" alt="В чём проблема" loading="lazy" />
+      </section>
+      <section class="bureau-slide" aria-label="Слайд 5">
+        <img src="/bureau-slides/5.jpg" alt="Как я это решила" loading="lazy" />
+      </section>
+      <section class="bureau-site" aria-label="Сайт Бюро решений">
+        <iframe src="https://n6ssa.github.io/decision_bureau/" title="Сайт Бюро решений" loading="lazy"></iframe>
+        <a class="bureau-site__link" href="https://n6ssa.github.io/decision_bureau/">Открыть сайт отдельно</a>
+      </section>
     </main>
   </body>
 </html>
