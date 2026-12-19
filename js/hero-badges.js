@@ -54,32 +54,7 @@ const getRotatedHalfHeight = (chip) => {
 };
 
 const getMaxChipY = (chip, bounds) =>
-  bounds.textTop - bounds.titleGap - chip.h / 2 - getRotatedHalfHeight(chip);
-
-const getChipVisualBounds = (chip) => {
-  const rad = (chip.angle * Math.PI) / 180;
-  const halfH = getRotatedHalfHeight(chip);
-  const halfW = (Math.abs(Math.cos(rad)) * chip.w + Math.abs(Math.sin(rad)) * chip.h) / 2;
-  const cy = chip.y + chip.h / 2;
-  const cx = chip.x + chip.w / 2;
-
-  return {
-    top: cy - halfH,
-    bottom: cy + halfH,
-    left: cx - halfW,
-    right: cx + halfW,
-  };
-};
-
-const chipOverlapsText = (chip, bounds) => {
-  const visual = getChipVisualBounds(chip);
-  return (
-    visual.bottom > bounds.textTop &&
-    visual.top < bounds.textBottom &&
-    visual.right > bounds.textLeft &&
-    visual.left < bounds.textRight
-  );
-};
+  bounds.textTop + bounds.titleHeight * 0.32 - chip.h / 2 - getRotatedHalfHeight(chip);
 
 /** Инициализация физики и перетаскивания бейджей */
 export function initHeroBadges() {
@@ -170,6 +145,7 @@ export function initHeroBadges() {
       wordsTop: textTop,
       wordsBottom: textBottom,
       wordHeight: Math.max(textBottom - textTop, 1),
+      titleHeight: titleRow.getBoundingClientRect().height,
       isMobile,
       titleGap,
       titleSafeBottom: textTop - titleGap,
@@ -178,6 +154,7 @@ export function initHeroBadges() {
   };
 
   const clampChipAboveTitle = (chip, bounds) => {
+    if (chip.dragging) return;
     const maxY = getMaxChipY(chip, bounds);
     if (chip.y > maxY) {
       chip.y = maxY;
@@ -186,11 +163,11 @@ export function initHeroBadges() {
   };
 
   const updateChipLayer = (chip, bounds) => {
-    const layer = chipOverlapsText(chip, bounds) ? fieldBack : fieldFront;
+    const layer = fieldFront;
     if (chip.el.parentElement !== layer) {
       layer.appendChild(chip.el);
     }
-    chip.el.classList.toggle("hero-badge-chip--behind", layer === fieldBack);
+
   };
 
   const layoutSizes = () => {
@@ -456,19 +433,11 @@ export function initHeroBadges() {
     chip.el.addEventListener("pointercancel", (e) => onPointerUp(e, chip));
   });
 
-  const protectText = (bounds) => {
-    const bottom = Math.max(0, bounds.height - bounds.titleSafeBottom);
-    for (const field of [fieldBack, fieldFront]) {
-      field.style.clipPath = `inset(0 0 ${bottom}px 0)`;
-    }
-  };
-
   const dropIn = () => {
     layoutSizes();
     scatterAbove();
     settleFrames = 0;
     const bounds = getBounds();
-    protectText(bounds);
     state.forEach((chip) => {
       updateChipLayer(chip, bounds);
       applyTransform(chip);
@@ -488,7 +457,6 @@ export function initHeroBadges() {
   const relayout = () => {
     layoutSizes();
     const bounds = getBounds();
-    protectText(bounds);
     state.forEach((chip) => {
       clampChipAboveTitle(chip, bounds);
       updateChipLayer(chip, bounds);
