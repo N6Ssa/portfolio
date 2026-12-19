@@ -74,8 +74,8 @@ export const works = [
     title: "Робот и башня",
     category: "3D · Cinema 4D",
     description: "Рабочие кадры 3D-сцены с роботом, панорамным лифтом и выставочной галереей.",
-    cover: `${base}cinema-4d/download-2.jpg`,
-    alt: "Общий план башни и городского окружения в Cinema 4D",
+    cover: `${base}cinema-4d/robot-cover.jpg`,
+    alt: "Робот-няня в Cinema 4D, вид спереди",
     url: `${base}cinema-4d/`,
   },
 ];
