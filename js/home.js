@@ -1,4 +1,4 @@
-import { works, paths, ui, site } from "./data.js";
+import { ui, site } from "./data.js";
 import {
   renderHeroNav,
   renderFooter,
@@ -6,33 +6,8 @@ import {
 } from "./components.js";
 import { initHeroBadges } from "./hero-badges.js";
 
-function renderWorkCard(work) {
-  return `
-    <article class="fade-in">
-      <a class="work-card" href="${paths.project(work.slug)}">
-        <div class="work-card__media">
-          <img
-            class="work-card__image"
-            src="${work.thumb}"
-            alt="${work.title}"
-            loading="lazy"
-          />
-        </div>
-        <div class="work-card__footer">
-          <div class="work-card__meta">
-            <h3 class="work-card__title">${work.title}</h3>
-            <p class="work-card__category">${work.category}</p>
-          </div>
-          <span class="work-card__year">${work.year}</span>
-        </div>
-      </a>
-    </article>
-  `;
-}
-
 function renderHome() {
   document.title = site.title;
-  const worksGrid = works.map(renderWorkCard).join("");
 
   document.body.innerHTML = `
     <div class="page">
@@ -42,12 +17,12 @@ function renderHome() {
 
           <div class="hero-body">
             <div class="hero-badge-field hero-badge-field--back" id="hero-badge-field-back" aria-hidden="true"></div>
-            <div class="hero-block fade-in" id="about">
-              <h1 class="hero__name">
-                <div class="hero__title-row" id="hero-title-row">
+            <div class="hero-block fade-in">
+              <div class="hero__name">
+                <h1 class="hero__title-row" id="hero-title-row">
                   <span class="hero__title-word">NIKA</span>
                   <span class="hero__title-word">SABLINA</span>
-                </div>
+                </h1>
                 <div class="hero__caption-row">
                   <p class="hero__caption hero__caption--left">
                     ${ui.hero.captionLeft}
@@ -56,26 +31,18 @@ function renderHome() {
                     ${ui.hero.captionRight}
                   </p>
                 </div>
-              </h1>
+              </div>
             </div>
             <div class="hero-badge-field hero-badge-field--front" id="hero-badge-field-front" aria-hidden="true"></div>
           </div>
         </section>
 
-        <section class="about">
-          <p class="about__lead fade-in">Я графический дизайнер.</p>
+        <section class="about" id="about">
+          <h2 class="about__lead fade-in">Я графический дизайнер.</h2>
           <p class="about__text fade-in">
             Создаю айдентику, упаковку, постеры и визуальные концепции с характером. Работаю с формой,
             типографикой, материалами и образами, чтобы дизайн не просто выглядел красиво, а запоминался и работал.
           </p>
-        </section>
-
-        <section class="works" id="works">
-          <div class="works__header fade-in">
-            <h2 class="works__title">${ui.works.title}</h2>
-            <span class="works__period">${ui.works.period}</span>
-          </div>
-          <div class="works__grid">${worksGrid}</div>
         </section>
 
         <section class="approach">

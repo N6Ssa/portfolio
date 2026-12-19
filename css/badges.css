@@ -1,0 +1,85 @@
+.hero-badge-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hero-badge-field--back {
+  z-index: 1;
+}
+
+.hero-badge-field--front {
+  z-index: 3;
+}
+
+.hero-badge-chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  min-height: 84px;
+  padding: 20px 26px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  background: var(--color-bg);
+  color: var(--color-text);
+
+  font-family: var(--font-mono);
+  font-size: clamp(16px, 1.75vw, 22px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.hero-badge-chip__label {
+  display: block;
+  line-height: 1;
+}
+
+[data-theme="light"] .hero-badge-chip {
+  border-color: rgba(0, 0, 0, 0.82);
+}
+
+.hero-badge-chip--round {
+  border-radius: 999px;
+  padding-inline: 28px;
+}
+
+.hero-badge-chip--icon {
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  min-height: 76px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #0f0f0f;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+}
+
+[data-theme="light"] .hero-badge-chip--icon {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.hero-badge-chip.is-dragging {
+  cursor: grabbing;
+  z-index: 20;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
