@@ -222,3 +222,14 @@ main { flex: 1; }
   html { scroll-behavior: auto; }
   .fade-in { opacity: 1; transform: none; transition: none; }
 }
+
+@font-face { font-family: BukmiEntrance; src: url('../public/fonts/bukmi.ttf') format('truetype'); font-display: block; }
+.project-entrance { position: fixed; inset: 0; z-index: 9999; overflow: hidden; background: #123d32; transition: opacity 600ms ease, visibility 600ms; }
+.project-entrance.is-complete { opacity: 0; visibility: hidden; pointer-events: none; }
+.entrance-letters { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 2; padding: 3vw; }
+.entrance-letters span { font-family: BukmiEntrance, sans-serif; font-size: clamp(50px, 22vw, 350px); line-height: 1; color: #fff3bb; display: block; animation: letter-assemble 1150ms cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 90ms); }
+.entrance-flower { position: absolute; width: clamp(70px, 17vw, 250px); left: var(--x); top: var(--y); transform: translate(-50%,-50%); animation: flower-assemble 1300ms cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 65ms); }
+.entrance-flower svg { display: block; width: 100%; }
+@keyframes letter-assemble { from { opacity: 0; transform: translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.45); } to { opacity: 1; transform: translate(0,0) rotate(0) scale(1); } }
+@keyframes flower-assemble { from { opacity: 0; transform: translate(-50%,100vh) rotate(calc(var(--turn) - 100deg)) scale(.2); } to { opacity: 1; transform: translate(-50%,-50%) rotate(var(--turn)) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .project-entrance { display: none; } }
