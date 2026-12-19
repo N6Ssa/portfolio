@@ -13,14 +13,43 @@
       <a class="project-bar__back" href="../#works">← В портфолио</a>
     </header>
     <main class="cinema-gallery">
-      <h1>Робот и башня</h1>
-      <p>Рабочие кадры из Cinema 4D</p>
-      <img src="/cinema-4d/download-2.jpg" alt="Общий план башни и города" loading="eager" />
-      <img src="/cinema-4d/download-4.jpg" alt="Робот на дорожке перед башней" loading="lazy" />
-      <img src="/cinema-4d/download-3.jpg" alt="Робот у входа в лифт" loading="lazy" />
-      <img src="/cinema-4d/download-5.jpg" alt="Робот в панорамном лифте" loading="lazy" />
-      <img src="/cinema-4d/download-1.jpg" alt="Выставочная галерея из кабины лифта" loading="lazy" />
-      <img src="/cinema-4d/download.jpg" alt="Золотая скульптура в выставочной галерее" loading="lazy" />
+      <div class="cinema-intro">
+        <p>3D · Cinema 4D</p>
+        <h1>Робот и башня</h1>
+        <a href="#film">Смотреть видео ↓</a>
+      </div>
+      <div class="cinema-frames" aria-label="Рабочие кадры">
+        <figure>
+          <img src="/cinema-4d/download-2.jpg" alt="Общий план башни и города" loading="eager" />
+          <figcaption>Общий план башни</figcaption>
+        </figure>
+        <figure>
+          <img src="/cinema-4d/download-4.jpg" alt="Робот на дорожке перед башней" loading="lazy" />
+          <figcaption>Подход к башне</figcaption>
+        </figure>
+        <figure>
+          <img src="/cinema-4d/download-3.jpg" alt="Робот у входа в лифт" loading="lazy" />
+          <figcaption>У входа в лифт</figcaption>
+        </figure>
+        <figure>
+          <img src="/cinema-4d/download-5.jpg" alt="Робот в панорамном лифте" loading="lazy" />
+          <figcaption>Подъём</figcaption>
+        </figure>
+        <figure>
+          <img src="/cinema-4d/download-1.jpg" alt="Выставочная галерея из кабины лифта" loading="lazy" />
+          <figcaption>Вид из кабины</figcaption>
+        </figure>
+        <figure>
+          <img src="/cinema-4d/download.jpg" alt="Золотая скульптура в выставочной галерее" loading="lazy" />
+          <figcaption>Выставочная галерея</figcaption>
+        </figure>
+      </div>
+      <section class="cinema-film" id="film" aria-labelledby="film-title">
+        <h2 id="film-title">Робот-няня</h2>
+        <video controls playsinline preload="none" poster="/cinema-4d/download-5.jpg" src="/cinema-4d/robot-nanny.mp4">
+          <a href="../cinema-4d/robot-nanny.mp4">Открыть видео</a>
+        </video>
+      </section>
     </main>
   </body>
 </html>
