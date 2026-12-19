@@ -47,12 +47,8 @@ function renderHome() {
                     <img class="work-card__image" src="${work.cover}" alt="${work.alt}" width="1600" height="1000" loading="lazy" />
                   </div>
                   <div class="work-card__details">
-                    <div class="work-card__copy">
-                      <h3 class="work-card__title">${work.title}</h3>
-                      <p class="work-card__category">${work.category}</p>
-                      <p class="work-card__description">${work.description}</p>
-                    </div>
-                    <span class="work-card__action">Смотреть проект</span>
+                    <h3 class="work-card__title">${work.title}</h3>
+                    <p class="work-card__category">${work.category}</p>
                   </div>
                 </a>
               </article>
